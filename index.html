@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4338CA" />
+  <meta name="description" content="روزنما — اپلیکیشن برنامه‌ریزی روزانه، مدیریت هفتگی کارها، تقویم شمسی شنبه تا جمعه، تایم‌بلاکینگ ساعتی، یادآور هوشمند و نمودار پیشرفت." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="روزنما" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>روزنما | برنامه‌ریز هوشمند روزانه و هفتگی</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="ناوبری اصلی">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#bGrad)"/>
+            <rect x="7" y="9" width="22" height="20" rx="5" fill="#fff" fill-opacity="0.96"/>
+            <path d="M12.5 19.5l3 3 6.5-6.5" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="9" r="3" fill="#FCD34D"/>
+            <defs>
+              <linearGradient id="bGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#4338CA"/>
+                <stop offset="1" stop-color="#0D9488"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">روزنما</div>
+          <div class="brand-sub">برنامه‌ریزی با آرامش</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-tab="daily">
+          <span class="nav-icon" data-icon="today"></span>
+          <span>کارهای روزانه</span>
+          <span class="nav-badge" id="sideDailyBadge"></span>
+        </button>
+        <button class="nav-item" data-tab="weekly">
+          <span class="nav-icon" data-icon="list"></span>
+          <span>کارهای هفتگی</span>
+          <span class="nav-badge" id="sideWeeklyBadge"></span>
+        </button>
+        <button class="nav-item" data-tab="planner">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span>برنامه هفتگی</span>
+        </button>
+        <button class="nav-item" data-tab="progress">
+          <span class="nav-icon" data-icon="chart"></span>
+          <span>نمودار پیشرفت</span>
+        </button>
+        <button class="nav-item" data-tab="focus">
+          <span class="nav-icon" data-icon="focus"></span>
+          <span>تمرکز و یادآور</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-mini" id="sideStreak">
+          <span class="streak-flame">🔥</span>
+          <div>
+            <div class="streak-mini-val" id="sideStreakVal">۰ روز</div>
+            <div class="streak-mini-lbl">استریک برنامه‌ریزی</div>
+          </div>
+        </div>
+        <button class="sidebar-action" id="btnSideInstall" style="display:none">
+          <span data-icon="download"></span>
+          <span>نصب روی گوشی</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <div class="topbar-mobile-brand">
+            <span class="mobile-dot"></span>
+            <span>روزنما</span>
+          </div>
+          <h1 class="topbar-title" id="topbarTitle">کارهای امروز</h1>
+          <div class="topbar-date" id="topbarDate"></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnNotifCenter" title="مرکز یادآورها و اعلان‌ها" aria-label="یادآورها">
+            <span data-icon="bell"></span>
+            <span class="notif-dot" id="notifStatusDot"></span>
+          </button>
+          <button class="icon-btn" id="btnThemeToggle" title="تغییر پوسته روشن / تاریک" aria-label="تغییر تم">
+            <span data-icon="moon" id="themeIconWrap"></span>
+          </button>
+          <button class="icon-btn" id="btnSettings" title="تنظیمات و پشتیبان‌گیری" aria-label="تنظیمات">
+            <span data-icon="settings"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Views -->
+      <main class="view-container" id="viewContainer">
+        <!-- Views rendered dynamically by app.js -->
+        <section class="view active" id="view-daily"></section>
+        <section class="view" id="view-weekly"></section>
+        <section class="view" id="view-planner"></section>
+        <section class="view" id="view-day-detail"></section>
+        <section class="view" id="view-progress"></section>
+        <section class="view" id="view-focus"></section>
+      </main>
+    </div>
+
+    <!-- Floating Add Button (Mobile & Quick Action) -->
+    <button class="fab" id="btnQuickAdd" title="افزودن کار جدید" aria-label="افزودن کار جدید">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+
+    <!-- Bottom Tab Bar (Mobile) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="تب‌های پایین">
+      <button class="bnav-item active" data-tab="daily">
+        <span class="bnav-icon" data-icon="today"></span>
+        <span>امروز</span>
+      </button>
+      <button class="bnav-item" data-tab="weekly">
+        <span class="bnav-icon" data-icon="list"></span>
+        <span>هفتگی</span>
+      </button>
+      <button class="bnav-item" data-tab="planner">
+        <span class="bnav-icon" data-icon="calendar"></span>
+        <span>برنامه</span>
+      </button>
+      <button class="bnav-item" data-tab="progress">
+        <span class="bnav-icon" data-icon="chart"></span>
+        <span>پیشرفت</span>
+      </button>
+      <button class="bnav-item" data-tab="focus">
+        <span class="bnav-icon" data-icon="focus"></span>
+        <span>تمرکز</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Celebration Canvas Layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- Modal Backdrop & Container -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">عنوان</h2>
+        <button class="icon-btn modal-close" id="modalClose" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered, zero build step, works both HTTP & offline) -->
+  <script src="js/jalali.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
